@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Escala — Fernando Massahiro Sato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f5f7;
+    --surface:#ffffff;
+    --surface-2:#eef0f3;
+    --text:#14161a;
+    --muted:#5b6472;
+    --line:#dde1e8;
+    --red:#e30613;
+    --red-soft:#fdecec;
+    --green:#0f7a4d;
+    --green-bg:#e6f4ec;
+    --green-border:#bfe3d0;
+    --folga-bg:#eef0f3;
+    --folga-text:#3a4250;
+    --folga-border:#d6dbe3;
+    --ff-bg:#e8efff;
+    --ff-text:#1d4ed8;
+    --ff-border:#bfd3ff;
+    --shadow:0 8px 30px rgba(20,22,26,.07);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1115;
+      --surface:#171a20;
+      --surface-2:#1e222b;
+      --text:#f2f3f5;
+      --muted:#9aa3b2;
+      --line:#2a2f3a;
+      --red-soft:#2a1517;
+      --green-bg:#12291e;
+      --green-border:#1f4633;
+      --folga-bg:#1e222b;
+      --folga-text:#c6ccd6;
+      --folga-border:#2e3442;
+      --ff-bg:#16233f;
+      --ff-text:#8fb0ff;
+      --ff-border:#24365e;
+      --shadow:0 8px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  a{min-height:32px; display:inline-flex; align-items:center}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+  @media(min-width:720px){.wrap{padding:32px 24px 56px}}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .period{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
+  .period strong{color:var(--text)}
+  .badge-feriado{font-size:12px;font-weight:700;background:var(--ff-bg);color:var(--ff-text);border:1px solid var(--ff-border);padding:6px 10px;border-radius:999px;white-space:nowrap}
+
+  .hero{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .hero-accent{height:5px;background:var(--red)}
+  .hero-inner{padding:22px 20px 20px}
+  @media(min-width:720px){.hero-inner{padding:28px 28px 24px}}
+  .hero h1{
+    font-family:Archivo, Inter, system-ui, sans-serif;
+    font-size:clamp(28px,5vw,42px);
+    line-height:.95;
+    letter-spacing:-.02em;
+    margin:0 0 8px;
+    font-weight:800;
+  }
+  .hero h1 span{display:block}
+  .hero-sub{color:var(--muted);font-size:15px;line-height:1.5;margin:0;max-width:560px}
+  .meta-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+  @media(min-width:640px){.meta-grid{grid-template-columns:1fr 1fr 1fr}}
+  .meta{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 14px;
+  }
+  .meta label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .meta p{margin:0;font-size:14px;font-weight:600;line-height:1.35}
+  .meta p small{display:block;font-weight:500;color:var(--muted);margin-top:1px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media(min-width:720px){.stats{gap:14px;margin-top:16px}}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 14px;text-align:left;
+  }
+  .stat b{font-family:Archivo,sans-serif;font-size:32px;line-height:1;display:block;letter-spacing:-.03em}
+  @media(min-width:720px){.stat b{font-size:40px}.stat{padding:20px 18px}}
+  .stat span{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.3}
+  .stat.trabalho b{color:var(--green)}
+  .stat.folga b{color:var(--text)}
+  .stat.ff b{color:var(--ff-text)}
+  .stat .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+  .dot-g{background:var(--green)} .dot-f{background:#9aa3b2} .dot-ff{background:#3b82f6}
+
+  /* Controls */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:26px 0 14px}
+  .controls h2{font-family:Archivo,sans-serif;font-size:20px;margin:0;letter-spacing:-.01em}
+  .filters{display:flex;gap:6px;flex-wrap:wrap}
+  .filters button{
+    border:1px solid var(--line);background:var(--surface);color:var(--text);
+    padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;
+  }
+  .filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  @media(prefers-color-scheme:dark){.filters button[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}}
+
+  /* Calendar grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(min-width:520px){.grid{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:720px){.grid{grid-template-columns:repeat(6,1fr);gap:10px}}
+  .day{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 10px 11px;
+    display:flex;flex-direction:column;gap:2px;min-height:104px;position:relative;
+  }
+  .day.is-hidden{display:none}
+  .day .dow{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .day .date{font-family:Archivo,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .day .date small{font-size:13px;font-weight:600;color:var(--muted)}
+  .pill{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 9px;border-radius:999px;border:1px solid transparent}
+  .pill.T{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+  .pill.F{background:var(--folga-bg);color:var(--folga-text);border-color:var(--folga-border)}
+  .pill.FF{background:var(--ff-bg);color:var(--ff-text);border-color:var(--ff-border)}
+  .day.status-T{border-top:3px solid var(--green)}
+  .day.status-F{opacity:.92}
+  .day.status-FF{border-top:3px solid #3b82f6;background:linear-gradient(180deg, var(--ff-bg), var(--surface) 55%)}
+  .day .note{font-size:11px;color:var(--muted);font-weight:600}
+  .day.weekend .dow{color:var(--red)}
+  .day.today{outline:2px solid var(--red);outline-offset:1px}
+  .today-tag{position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 6px;border-radius:999px;text-transform:uppercase}
+
+  /* Week strip */
+  .weeks{margin-top:22px;display:grid;gap:14px}
+  .week{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .week h3{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .week-row{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:6px 10px}
+  .chip strong{font-weight:800}
+  .chip.T{border-color:var(--green-border);background:var(--green-bg);color:var(--green)}
+  .chip.FF{border-color:var(--ff-border);background:var(--ff-bg);color:var(--ff-text)}
+
+  /* Table */
+  .table-wrap{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .table-head{padding:18px 18px 6px}
+  .table-head h2{font-family:Archivo,sans-serif;margin:0;font-size:20px}
+  .table-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px 18px 8px;border-bottom:1px solid var(--line)}
+  tbody td{padding:11px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr.is-hidden{display:none}
+  tbody tr.row-FF{background:var(--ff-bg)}
+  .td-date{font-weight:700;white-space:nowrap}
+  .td-date span{color:var(--muted);font-weight:500}
+  .status-badge{display:inline-flex;min-width:52px;justify-content:center;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid transparent}
+  .status-badge.T{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+  .status-badge.F{background:var(--folga-bg);color:var(--folga-text);border-color:var(--folga-border)}
+  .status-badge.FF{background:#fff;color:var(--ff-text);border-color:var(--ff-border)}
+  @media(prefers-color-scheme:dark){.status-badge.FF{background:var(--surface)}}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-size:13px}
+  .legend strong{font-weight:800}
+  .legend-item{display:flex;align-items:center;gap:8px;color:var(--muted)}
+  .legend-item b{color:var(--text)}
+  footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.6;text-align:center}
+  @media print{
+    body{background:#fff}
+    .filters{display:none}
+    .wrap{max-width:100%}
+    .hero,.table-wrap,.stat{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="period">Escala · <strong>14 a 31 de dezembro</strong></div>
+    <div class="badge-feriado">★ 25/12 — Feriado</div>
+  </div>
+
+  <section class="hero" aria-label="Dados do colaborador">
+    <div class="hero-accent"></div>
+    <div class="hero-inner">
+      <h1><span>Fernando</span><span>Massahiro Sato</span></h1>
+      <p class="hero-sub">Escala arrumada só com o seu nome, no período de 14/12 a 31/12. Folga fixa às segundas-feiras.</p>
+      <div class="meta-grid">
+        <div class="meta">
+          <label>Colaborador</label>
+          <p>Fernando Massahiro Sato</p>
+        </div>
+        <div class="meta">
+          <label>Supervisor</label>
+          <p>Kaique Mantovani Mathias <small>Carvalho</small></p>
+        </div>
+        <div class="meta">
+          <label>Folga fixa</label>
+          <p>Segunda-feira <small>seg</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Resumo da escala">
+    <div class="stat trabalho">
+      <b>12</b>
+      <span><span class="dot dot-g"></span>dias de trabalho<br>(T)</span>
+    </div>
+    <div class="stat folga">
+      <b>5</b>
+      <span><span class="dot dot-f"></span>folgas<br>(F)</span>
+    </div>
+    <div class="stat ff">
+      <b>1</b>
+      <span><span class="dot dot-ff"></span>folga no feriado<br>25/12 (FF)</span>
+    </div>
+  </section>
+
+  <div class="controls">
+    <h2>Dia a dia</h2>
+    <div class="filters" role="group" aria-label="Filtrar dias">
+      <button type="button" data-filter="all" aria-pressed="true">Todos · 18</button>
+      <button type="button" data-filter="T" aria-pressed="false">Trabalho · 12</button>
+      <button type="button" data-filter="F" aria-pressed="false">Folgas · 6</button>
+    </div>
+  </div>
+
+  <section class="grid" id="grid" aria-label="Calendário da escala"></section>
+
+  <section class="weeks" aria-label="Resumo por semana">
+    <div class="week">
+      <h3>Semana 1 · 14 a 20/12</h3>
+      <div class="week-row">
+        <span class="chip">14 seg · <strong>F</strong></span>
+        <span class="chip T">15 ter · <strong>T</strong></span>
+        <span class="chip T">16 qua · <strong>T</strong></span>
+        <span class="chip T">17 qui · <strong>T</strong></span>
+        <span class="chip T">18 sex · <strong>T</strong></span>
+        <span class="chip T">19 sáb · <strong>T</strong></span>
+        <span class="chip">20 dom · <strong>F</strong></span>
+      </div>
+    </div>
+    <div class="week">
+      <h3>Semana 2 · 21 a 27/12</h3>
+      <div class="week-row">
+        <span class="chip">21 seg · <strong>F</strong></span>
+        <span class="chip T">22 ter · <strong>T</strong></span>
+        <span class="chip T">23 qua · <strong>T</strong></span>
+        <span class="chip T">24 qui · <strong>T</strong></span>
+        <span class="chip FF">25 sex · <strong>FF ★</strong></span>
+        <span class="chip T">26 sáb · <strong>T</strong></span>
+        <span class="chip">27 dom · <strong>F</strong></span>
+      </div>
+    </div>
+    <div class="week">
+      <h3>Semana 3 · 28 a 31/12</h3>
+      <div class="week-row">
+        <span class="chip">28 seg · <strong>F</strong></span>
+        <span class="chip T">29 ter · <strong>T</strong></span>
+        <span class="chip T">30 qua · <strong>T</strong></span>
+        <span class="chip T">31 qui · <strong>T</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="table-wrap" aria-label="Tabela da escala">
+    <div class="table-head">
+      <h2>Tabela da escala</h2>
+      <p>Somente Fernando Massahiro Sato · 14/12 a 31/12</p>
+    </div>
+    <table>
+      <thead>
+        <tr><th scope="col">Data</th><th scope="col">Dia</th><th scope="col">Situação</th><th scope="col">Detalhe</th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <div class="legend" aria-label="Legenda">
+    <div class="legend-item"><span class="status-badge T">T</span> <span><b>Trabalho</b> — dia trabalhado</span></div>
+    <div class="legend-item"><span class="status-badge F">F</span> <span><b>Folga</b> — dia de descanso</span></div>
+    <div class="legend-item"><span class="status-badge FF">FF</span> <span><b>FF</b> — folga no feriado de 25/12</span></div>
+  </div>
+
+  <footer>
+    Supervisor: Kaique Mantovani Mathias Carvalho · Folga fixa: segunda-feira<br>
+    Período conferido da tabela original: 14/12 a 31/12 — 12 T · 5 F · 1 FF
+  </footer>
+
+</div>
+
+<script>
+  var DAYS = [
+    {d:"14/12", dow:"Seg", dowFull:"Segunda-feira", status:"F", label:"Folga"},
+    {d:"15/12", dow:"Ter", dowFull:"Terça-feira", status:"T", label:"Trabalho"},
+    {d:"16/12", dow:"Qua", dowFull:"Quarta-feira", status:"T", label:"Trabalho"},
+    {d:"17/12", dow:"Qui", dowFull:"Quinta-feira", status:"T", label:"Trabalho"},
+    {d:"18/12", dow:"Sex", dowFull:"Sexta-feira", status:"T", label:"Trabalho"},
+    {d:"19/12", dow:"Sáb", dowFull:"Sábado", status:"T", label:"Trabalho"},
+    {d:"20/12", dow:"Dom", dowFull:"Domingo", status:"F", label:"Folga"},
+    {d:"21/12", dow:"Seg", dowFull:"Segunda-feira", status:"F", label:"Folga", note:"Folga fixa"},
+    {d:"22/12", dow:"Ter", dowFull:"Terça-feira", status:"T", label:"Trabalho"},
+    {d:"23/12", dow:"Qua", dowFull:"Quarta-feira", status:"T", label:"Trabalho"},
+    {d:"24/12", dow:"Qui", dowFull:"Quinta-feira", status:"T", label:"Trabalho"},
+    {d:"25/12", dow:"Sex", dowFull:"Sexta-feira", status:"FF", label:"Folga — feriado", note:"Feriado"},
+    {d:"26/12", dow:"Sáb", dowFull:"Sábado", status:"T", label:"Trabalho"},
+    {d:"27/12", dow:"Dom", dowFull:"Domingo", status:"F", label:"Folga"},
+    {d:"28/12", dow:"Seg", dowFull:"Segunda-feira", status:"F", label:"Folga", note:"Folga fixa"},
+    {d:"29/12", dow:"Ter", dowFull:"Terça-feira", status:"T", label:"Trabalho"},
+    {d:"30/12", dow:"Qua", dowFull:"Quarta-feira", status:"T", label:"Trabalho"},
+    {d:"31/12", dow:"Qui", dowFull:"Quinta-feira", status:"T", label:"Trabalho"}
+  ];
+  // 14/12 also is Monday fixed day off
+  DAYS[0].note = "Folga fixa";
+
+  var grid = document.getElementById('grid');
+  var tbody = document.getElementById('tbody');
+
+  // today check (Dec)
+  var now = new Date();
+  var todayStr = String(now.getDate()).padStart(2,'0') + '/' + String(now.getMonth()+1).padStart(2,'0');
+
+  DAYS.forEach(function(day){
+    var isWeekend = (day.dow==='Sáb' || day.dow==='Dom');
+    var isToday = (day.d === todayStr);
+    var card = document.createElement('article');
+    card.className = 'day status-' + day.status + (isWeekend ? ' weekend' : '') + (isToday ? ' today' : '');
+    card.setAttribute('data-status', day.status);
+    var pillText = day.status === 'FF' ? 'FF · Feriado' : (day.status === 'T' ? 'T · Trabalho' : 'F · Folga');
+    card.innerHTML =
+      (isToday ? '<span class="today-tag">Hoje</span>' : '') +
+      '<div class="dow">' + day.dow + '</div>' +
+      '<div class="date">' + day.d.split('/')[0] + '<small>/' + day.d.split('/')[1] + '</small></div>' +
+      (day.note ? '<div class="note">' + day.note + '</div>' : '<div class="note">&nbsp;</div>') +
+      '<span class="pill ' + day.status + '">' + pillText + '</span>';
+    grid.appendChild(card);
+
+    var tr = document.createElement('tr');
+    tr.setAttribute('data-status', day.status);
+    if(day.status==='FF') tr.className='row-FF';
+    var detail = day.status==='T' ? 'Trabalho' : (day.status==='FF' ? 'Folga no feriado — 25/12' : (day.note ? 'Folga — ' + day.note.toLowerCase() : 'Folga'));
+    tr.innerHTML =
+      '<td class="td-date">' + day.d + (isToday ? ' <span>· hoje</span>' : '') + '</td>' +
+      '<td>' + day.dowFull + ' <span style="color:var(--muted)">(' + day.dow + ')</span></td>' +
+      '<td><span class="status-badge ' + day.status + '">' + day.status + '</span></td>' +
+      '<td>' + detail + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  var buttons = document.querySelectorAll('[data-filter]');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      document.querySelectorAll('[data-status]').forEach(function(el){
+        var s = el.getAttribute('data-status');
+        var show = f==='all' || (f==='T' && s==='T') || (f==='F' && (s==='F' || s==='FF'));
+        el.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+</script>
+</body>
+</html>
